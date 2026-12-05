@@ -8,9 +8,9 @@ author: "Symposium Presentation"
 
 - Focus: **moving from awareness of AMR to coordinated action** across policy, pharmacy, and clinical care
 
-![](images/eliyah_wekesa.png){width=15%} **Eliyah Wekesa — Theme 1 · Policy & Governance:** turning national action plans and surveillance data into working stewardship programs through local governance, sustainable funding, phased implementation, and accountability
+![](images/eliyah_wekesa_full.png){height=90px} **Eliyah Wekesa — Theme 1 · Policy & Governance:** turning national action plans and surveillance data into working stewardship programs through local governance, sustainable funding, phased implementation, and accountability
 
-![](images/tracey_mwende.png){width=12%} **Tracey Mwende — Theme 2 · Pharmacy Practice:** pharmacists moving from dispensing to active stewardship: prescription audit & feedback, dose optimization, IV-to-oral switch, control of OTC antibiotic sales, and patient counseling
+![](images/tracey_mwende_full.png){height=110px} **Tracey Mwende — Theme 2 · Pharmacy Practice:** pharmacists moving from dispensing to active stewardship: prescription audit & feedback, dose optimization, IV-to-oral switch, control of OTC antibiotic sales, and patient counseling
 
 ## The Global AMR Threat
 

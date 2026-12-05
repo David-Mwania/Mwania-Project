@@ -45,9 +45,15 @@
   .card h3{margin-top:0}
   .card p{font-size:1.02em;color:var(--muted)}
   .card img{width:100%;height:130px;object-fit:cover;border-radius:9px;margin-bottom:.7em}
-  .card.speaker{text-align:center;border-top-color:var(--amber);display:flex;flex-direction:column;align-items:center}
-  .speaker-photo{width:140px;height:140px;object-fit:cover;object-position:center;border-radius:50%;border:4px solid var(--teal);box-shadow:0 6px 16px rgba(7,47,51,.25);margin-bottom:.5em;background:#fff}
-  .speaker-name{font-weight:700;color:var(--teal);font-size:1.1em;margin-bottom:.3em}
+  .speaker-row{display:flex;gap:2vw;margin-top:.8em;align-items:stretch}
+  .speaker-panel{flex:1;background:var(--card);border-radius:16px;box-shadow:0 6px 20px rgba(7,47,51,.12);overflow:hidden;display:flex;flex-direction:column}
+  .sp-photo-wrap{display:flex;justify-content:center;background:linear-gradient(160deg,#eef4f4,#dce9ea)}
+  .sp-photo-wrap img{max-height:46vh;width:auto;max-width:100%;object-fit:contain;display:block}
+  .sp-photo-wrap.e img{background:#fff}
+  .sp-info{padding:.9em 1.3em 1.1em;border-top:5px solid var(--amber)}
+  .sp-theme{display:inline-block;background:var(--teal);color:#fff;font-size:.8em;font-weight:600;letter-spacing:.5px;padding:.3em .9em;border-radius:14px;margin-bottom:.45em}
+  .sp-name{font-size:1.45em;color:var(--teal-dark);margin:.1em 0 .35em}
+  .sp-info p{font-size:1.05em}
 
   /* title slide */
   .title-slide{background:linear-gradient(120deg,var(--teal-dark) 0%,var(--teal-mid) 100%);color:#fff}
@@ -107,21 +113,26 @@
 
 <!-- 2 ABOUT -->
 <section class="slide">
-  <h2>About the Symposium</h2>
-  <p style="max-width:95ch">The Symposium focuses on <strong>moving from awareness of antimicrobial resistance (AMR) to coordinated action</strong> across policy, pharmacy, and clinical care.</p>
-  <p style="margin-top:.5em;font-size:1.05em;color:var(--muted)">Built on three main themes — here's what to expect from each:</p>
-  <div class="cards">
-    <div class="card speaker">
-      <img class="speaker-photo" src="images/eliyah_wekesa.png" alt="Eliyah Wekesa">
-      <h3>Theme 1 · Policy &amp; Governance</h3>
-      <p class="speaker-name">Eliyah Wekesa</p>
-      <p>How to turn national action plans and surveillance data into <strong>working stewardship programs</strong> — through local governance, sustainable funding, phased implementation, and accountability.</p>
+  <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap">
+    <h2 style="margin-bottom:.3em">About the Symposium</h2>
+    <p style="font-size:1em;color:var(--muted)">From awareness → coordinated action across policy, pharmacy &amp; clinical care</p>
+  </div>
+  <div class="speaker-row">
+    <div class="speaker-panel">
+      <div class="sp-photo-wrap e"><img src="images/eliyah_wekesa_full.png" alt="Eliyah Wekesa"></div>
+      <div class="sp-info">
+        <span class="sp-theme">Theme 1 · Policy &amp; Governance</span>
+        <h3 class="sp-name">Eliyah Wekesa</h3>
+        <p>How to turn national action plans and surveillance data into <strong>working stewardship programs</strong> — through local governance, sustainable funding, phased implementation, and accountability.</p>
+      </div>
     </div>
-    <div class="card speaker">
-      <img class="speaker-photo" src="images/tracey_mwende.png" alt="Tracey Mwende">
-      <h3>Theme 2 · Pharmacy Practice</h3>
-      <p class="speaker-name">Tracey Mwende</p>
-      <p>How pharmacists move <strong>from dispensing to active stewardship</strong> — prescription audit &amp; feedback, dose optimization, IV-to-oral switch, control of OTC antibiotic sales, and patient counseling.</p>
+    <div class="speaker-panel">
+      <div class="sp-photo-wrap t"><img src="images/tracey_mwende_full.png" alt="Tracey Mwende"></div>
+      <div class="sp-info">
+        <span class="sp-theme">Theme 2 · Pharmacy Practice</span>
+        <h3 class="sp-name">Tracey Mwende</h3>
+        <p>How pharmacists move <strong>from dispensing to active stewardship</strong> — prescription audit &amp; feedback, dose optimization, IV-to-oral switch, control of OTC antibiotic sales, and patient counseling.</p>
+      </div>
     </div>
   </div>
 </section>
