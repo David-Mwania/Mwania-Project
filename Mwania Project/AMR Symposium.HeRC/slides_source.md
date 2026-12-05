@@ -72,3 +72,11 @@ author: "Symposium Presentation"
 - **AMS experts** → structural governance and sustainable financing
 - **Pharmacists** → lead audit-and-feedback, de-escalation, IV-to-oral switch
 - Move from **policy awareness → impactful stewardship**
+
+## Follow the HeRC Ignite Program
+
+Advancing antimicrobial resistance awareness in Kenya through research, collaboration and responsible antibiotic use.
+
+**Read & follow the page:** <https://epicpulse.co.ke/herc-ignite-program-antimicrobial-resistance-kenya/>
+
+Open the link to see what the programme is about.

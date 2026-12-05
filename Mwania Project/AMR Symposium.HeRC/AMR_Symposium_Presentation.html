@@ -58,6 +58,13 @@
   .end-slide{background:linear-gradient(120deg,var(--teal-dark),var(--teal-mid));color:#fff;text-align:center}
   .end-slide h1{color:#fff;font-size:3em}
   .end-slide .cards .card{border-top-color:var(--amber)}
+  .follow-slide{background:linear-gradient(120deg,var(--teal-dark),var(--teal-mid));color:#fff;text-align:center}
+  .follow-slide h1{color:#fff}
+  .linkcard{display:inline-flex;flex-direction:column;align-items:center;gap:10px;background:#fff;color:var(--teal-dark);text-decoration:none;padding:18px 34px;border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.4);transition:transform .2s}
+  .linkcard:hover{transform:scale(1.04)}
+  .lc-badge{background:var(--amber);color:#fff;font-weight:bold;letter-spacing:1px;font-size:.85em;padding:.35em 1em;border-radius:20px}
+  .lc-url{font-size:1.15em;font-weight:600;word-break:break-all}
+  .qr{margin-top:1.4em;border-radius:10px;box-shadow:0 10px 28px rgba(0,0,0,.35);background:#fff;padding:6px}
 
   .footer{position:absolute;bottom:2.2vh;right:4vw;font-size:.8em;color:var(--muted)}
   .dark .footer{color:#9fc4c7}
@@ -259,7 +266,20 @@
   </div>
 </section>
 
-<!-- 12 THANK YOU -->
+<!-- 12 FOLLOW -->
+<section class="slide follow-slide dark">
+  <span class="kicker">Follow the Programme</span>
+  <h1>HeRC Ignite Program</h1>
+  <p class="subtitle" style="max-width:70ch;margin:0 auto 1.2em">Advancing antimicrobial resistance awareness in Kenya through research, collaboration and responsible antibiotic use.</p>
+  <a class="linkcard" href="https://epicpulse.co.ke/herc-ignite-program-antimicrobial-resistance-kenya/" target="_blank" rel="noopener">
+    <span class="lc-badge">🌐 READ &amp; FOLLOW</span>
+    <span class="lc-url">epicpulse.co.ke/herc-ignite-program-antimicrobial-resistance-kenya</span>
+  </a>
+  <p class="credit" style="color:#9fc4c7;margin-top:1em">Scan or tap the link to open the page and see what the programme is about</p>
+  <img class="qr" src="images/qr_link.png" alt="QR code linking to the HeRC Ignite Program page" width="150" height="150">
+</section>
+
+<!-- 13 THANK YOU -->
 <section class="slide end-slide dark">
   <h1>Thank You</h1>
   <p class="subtitle">Questions &amp; Discussion</p>
