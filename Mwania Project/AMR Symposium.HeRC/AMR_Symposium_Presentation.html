@@ -45,6 +45,9 @@
   .card h3{margin-top:0}
   .card p{font-size:1.02em;color:var(--muted)}
   .card img{width:100%;height:130px;object-fit:cover;border-radius:9px;margin-bottom:.7em}
+  .card.speaker{text-align:center;border-top-color:var(--amber);display:flex;flex-direction:column;align-items:center}
+  .speaker-photo{width:130px;height:130px;object-fit:cover;object-position:center 20%;border-radius:50%;border:4px solid var(--teal);box-shadow:0 6px 16px rgba(7,47,51,.25);margin-bottom:.5em}
+  .speaker-name{font-weight:700;color:var(--teal);font-size:1.1em;margin-bottom:.3em}
 
   /* title slide */
   .title-slide{background:linear-gradient(120deg,var(--teal-dark) 0%,var(--teal-mid) 100%);color:#fff}
@@ -108,17 +111,17 @@
   <p style="max-width:95ch">The Symposium focuses on <strong>moving from awareness of antimicrobial resistance (AMR) to coordinated action</strong> across policy, pharmacy, and clinical care.</p>
   <p style="margin-top:.5em;font-size:1.05em;color:var(--muted)">Built on three main themes — here's what to expect from each:</p>
   <div class="cards">
-    <div class="card">
+    <div class="card speaker">
+      <img class="speaker-photo" src="images/eliyah_wekesa.png" alt="Eliyah Wekesa">
       <h3>Theme 1 · Policy &amp; Governance</h3>
+      <p class="speaker-name">Eliyah Wekesa</p>
       <p>How to turn national action plans and surveillance data into <strong>working stewardship programs</strong> — through local governance, sustainable funding, phased implementation, and accountability.</p>
     </div>
-    <div class="card">
+    <div class="card speaker">
+      <img class="speaker-photo" src="images/tracey_mwende.png" alt="Tracey Mwende">
       <h3>Theme 2 · Pharmacy Practice</h3>
+      <p class="speaker-name">Tracey Mwende</p>
       <p>How pharmacists move <strong>from dispensing to active stewardship</strong> — prescription audit &amp; feedback, dose optimization, IV-to-oral switch, control of OTC antibiotic sales, and patient counseling.</p>
-    </div>
-    <div class="card">
-      <h3>Theme 3 · Clinical Care</h3>
-      <p>Strengthening <strong>responsible prescribing and clinical decision-making</strong> at the point of care.</p>
     </div>
   </div>
 </section>
