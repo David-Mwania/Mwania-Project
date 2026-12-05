@@ -85,6 +85,8 @@ author: "Symposium Presentation"
 
 Advancing antimicrobial resistance awareness in Kenya through research, collaboration and responsible antibiotic use.
 
-**Read & follow the page:** <https://epicpulse.co.ke/herc-ignite-program-antimicrobial-resistance-kenya/>
+**Read & follow the article:** <https://epicpulse.co.ke/herc-ignite-program-antimicrobial-resistance-kenya/>
 
-Open the link to see what the programme is about. Official symposium poster featured alongside.
+**Follow the platform on LinkedIn:** <https://www.linkedin.com/company/health-research-cloud-herc/>
+
+Open the links to see what the programme is about. Official symposium poster and HeRC LinkedIn page featured alongside.

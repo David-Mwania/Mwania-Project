@@ -75,6 +75,15 @@
   .follow-split .fposter{flex:.75;min-width:0;display:flex;justify-content:center}
   .fposter img{max-height:74vh;border-radius:14px;box-shadow:0 18px 46px rgba(0,0,0,.5)}
   .follow-slide .credit{color:#9fc4c7}
+  .qr-row{display:flex;gap:18px;margin-top:1.2em;justify-content:flex-start}
+  .qr-item{background:#fff;border-radius:12px;padding:10px;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+  .qr-item img{width:110px;height:110px;display:block}
+  .qr-item figcaption{font-size:.72em;color:var(--teal-dark);text-align:center;margin-top:6px;font-weight:600}
+  .linkcards{display:flex;flex-direction:column;gap:12px;margin-top:1.2em;max-width:560px}
+  .linkcard.li{flex-direction:row;padding:12px 22px}
+  .lc-icon{font-size:1.4em;margin-right:12px}
+  .fshot{background:#fff;border-radius:12px;padding:8px;box-shadow:0 10px 26px rgba(0,0,0,.4);margin-top:14px}
+  .fshot img{width:100%;max-width:340px;border-radius:8px;display:block}
   .follow-slide h1{color:#fff}
   .linkcard{display:inline-flex;flex-direction:column;align-items:center;gap:10px;background:#fff;color:var(--teal-dark);text-decoration:none;padding:18px 34px;border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.4);transition:transform .2s}
   .linkcard:hover{transform:scale(1.04)}
@@ -316,16 +325,35 @@
       <span class="kicker">Follow the Programme</span>
       <h1 style="color:#fff">HeRC Ignite Program</h1>
       <p class="subtitle" style="max-width:60ch">Advancing antimicrobial resistance awareness in Kenya through research, collaboration and responsible antibiotic use.</p>
-      <a class="linkcard" href="https://epicpulse.co.ke/herc-ignite-program-antimicrobial-resistance-kenya/" target="_blank" rel="noopener">
-        <span class="lc-badge">🌐 READ &amp; FOLLOW</span>
-        <span class="lc-url">epicpulse.co.ke/herc-ignite-program-antimicrobial-resistance-kenya</span>
-      </a>
-      <p class="credit" style="margin-top:1em">Scan or tap the link to open the page and see what the programme is about</p>
-      <img class="qr" src="images/qr_link.png" alt="QR code linking to the HeRC Ignite Program page" width="140" height="140">
+      <div class="linkcards">
+        <a class="linkcard" href="https://epicpulse.co.ke/herc-ignite-program-antimicrobial-resistance-kenya/" target="_blank" rel="noopener">
+          <span class="lc-badge">🌐 READ THE ARTICLE</span>
+          <span class="lc-url">epicpulse.co.ke/herc-ignite-program-antimicrobial-resistance-kenya</span>
+        </a>
+        <a class="linkcard li" href="https://www.linkedin.com/company/health-research-cloud-herc/" target="_blank" rel="noopener">
+          <span class="lc-icon">in</span>
+          <span class="lc-url" style="font-weight:700">Follow HeRC on LinkedIn — Health Research Cloud</span>
+        </a>
+      </div>
+      <p class="credit" style="margin-top:1em">Scan to open the pages and see what the programme is about</p>
+      <div class="qr-row">
+        <figure class="qr-item">
+          <img src="images/qr_link.png" alt="QR code to the article">
+          <figcaption>Article</figcaption>
+        </figure>
+        <figure class="qr-item">
+          <img src="images/qr_linkedin.png" alt="QR code to HeRC on LinkedIn">
+          <figcaption>LinkedIn</figcaption>
+        </figure>
+      </div>
     </div>
     <figure class="fposter">
-      <img src="images/poster.png" alt="AMR Symposium poster">
+      <img src="images/poster.png" alt="AMR Symposium poster" style="max-height:58vh">
       <figcaption class="credit" style="text-align:center">Official symposium poster — epicpulse.co.ke</figcaption>
+      <div class="fshot">
+        <img src="images/linkedin_page.png" alt="HeRC LinkedIn page">
+        <figcaption class="credit" style="color:var(--muted);text-align:center;margin-top:6px">Health Research Cloud (HeRC) on LinkedIn</figcaption>
+      </div>
     </figure>
   </div>
 </section>
