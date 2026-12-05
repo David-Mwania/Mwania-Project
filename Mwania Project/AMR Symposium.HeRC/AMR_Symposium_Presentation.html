@@ -113,7 +113,7 @@
       <span class="kicker">Symposium Presentation</span>
       <h1>Antimicrobial Stewardship</h1>
       <p class="tagline">A Symposium on Antimicrobial Resistance — <em>A Shared Responsibility, Safer Medicine</em></p>
-      <p class="subtitle">Policy, Practice &amp; Professional Roles in AMR Control — Evidence Synthesis 2020–2026</p>
+      <p class="subtitle">Policy, Practice &amp; Professional Roles in AMR Control</p>
     </div>
     <img src="images/mrsa.jpg" alt="MRSA bacteria">
   </div>
@@ -131,7 +131,7 @@
       <div class="sp-info">
         <span class="sp-theme">Theme 1 · Policy &amp; Governance</span>
         <h3 class="sp-name">Eliyah Wekesa</h3>
-        <p>How to turn national action plans and surveillance data into <strong>working stewardship programs</strong> — through local governance, sustainable funding, phased implementation, and accountability.</p>
+        <p>How to turn national action plans and surveillance data into <strong>working stewardship programs</strong>; through local governance, sustainable funding, phased implementation, and accountability.</p>
       </div>
     </div>
     <div class="speaker-panel">
@@ -139,7 +139,7 @@
       <div class="sp-info">
         <span class="sp-theme">Theme 2 · Pharmacy Practice</span>
         <h3 class="sp-name">Tracey Mwende</h3>
-        <p>How pharmacists move <strong>from dispensing to active stewardship</strong> — prescription audit &amp; feedback, dose optimization, IV-to-oral switch, control of OTC antibiotic sales, and patient counseling.</p>
+        <p>How pharmacists move <strong>from dispensing to active stewardship</strong>; prescription audit &amp; feedback, dose optimization, IV-to-oral switch, control of OTC antibiotic sales, and patient counseling.</p>
       </div>
     </div>
   </div>
@@ -298,26 +298,7 @@
   </ul>
 </section>
 
-<!-- 11 CONCLUSION -->
-<section class="slide end-slide dark">
-  <h1>Conclusion</h1>
-  <div class="cards">
-    <div class="card">
-      <h3>AMS Experts</h3>
-      <p>Advocate for structural governance, accountability and sustainable financing</p>
-    </div>
-    <div class="card">
-      <h3>Pharmacists</h3>
-      <p>Lead audit-and-feedback, de-escalation, dose optimization and the IV-to-oral switch</p>
-    </div>
-    <div class="card">
-      <h3>Together</h3>
-      <p>Move from policy awareness → impactful, coordinated stewardship</p>
-    </div>
-  </div>
-</section>
-
-<!-- 12 FOLLOW -->
+<!-- 11 FOLLOW -->
 <section class="slide follow-slide dark">
   <div class="follow-split">
     <div class="ftext">
@@ -353,11 +334,40 @@
   </div>
 </section>
 
-<!-- 13 THANK YOU -->
+<!-- 12 THANK YOU -->
 <section class="slide end-slide dark">
   <h1>Thank You</h1>
   <p class="subtitle">Questions &amp; Discussion</p>
 </section>
+
+<!-- hidden ambience music player -->
+<audio id="bgmusic" loop preload="none">
+  <source src="images/ambience.wav" type="audio/wav">
+</audio>
+<button id="musicbtn" title="Play welcome music" aria-label="Play welcome music">♪</button>
+<style>
+  #musicbtn{position:fixed;bottom:2vh;left:2vw;z-index:20;width:38px;height:38px;border-radius:50%;
+    border:none;background:rgba(13,92,99,.25);color:#fff;font-size:1.05em;cursor:pointer;
+    opacity:.35;transition:opacity .3s,background .3s,transform .3s;backdrop-filter:blur(4px)}
+  #musicbtn:hover{opacity:.9;background:var(--teal);transform:scale(1.1)}
+  #musicbtn.playing{opacity:.9;background:var(--amber);animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(232,161,60,.5)}50%{box-shadow:0 0 0 10px rgba(232,161,60,0)}}
+</style>
+<script>
+  (function(){
+    const btn=document.getElementById('musicbtn'),aud=document.getElementById('bgmusic');
+    let fading;
+    function setVol(target,step=0.04){clearInterval(fading);fading=setInterval(()=>{
+      let v=aud.volume+ (target>aud.volume?step:-step);
+      aud.volume=Math.max(0,Math.min(target,v));
+      if(aud.volume===target||aud.volume<=0||aud.volume>=1)clearInterval(fading);
+    },80)}
+    btn.addEventListener('click',()=>{
+      if(aud.paused){aud.volume=0;aud.play();setVol(0.5);btn.classList.add('playing');btn.textContent='♪';btn.title='Pause welcome music'}
+      else{setVol(0);setTimeout(()=>aud.pause(),900);btn.classList.remove('playing');btn.title='Play welcome music'}
+    });
+  })();
+</script>
 
 <div class="footer">AMR Symposium · Antimicrobial Stewardship</div>
 <div class="pagenum" id="pagenum">1 / 12</div>

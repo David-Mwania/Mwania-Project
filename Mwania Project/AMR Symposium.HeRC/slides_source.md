@@ -1,6 +1,6 @@
 ---
 title: "Antimicrobial Stewardship: Policy, Practice & Professional Roles in AMR Control"
-subtitle: "A Symposium on Antimicrobial Resistance — A Shared Responsibility, Safer Medicine · Evidence Synthesis 2020–2026"
+subtitle: "A Symposium on Antimicrobial Resistance — A Shared Responsibility, Safer Medicine"
 author: "Symposium Presentation"
 ---
 
@@ -8,9 +8,9 @@ author: "Symposium Presentation"
 
 - Focus: **moving from awareness of AMR to coordinated action** across policy, pharmacy, and clinical care
 
-![](images/eliyah_wekesa_full.png){height=90px} **Eliyah Wekesa — Theme 1 · Policy & Governance:** turning national action plans and surveillance data into working stewardship programs through local governance, sustainable funding, phased implementation, and accountability
+![](images/eliyah_wekesa_full.png){height=90px} **Eliyah Wekesa (Theme 1 · Policy & Governance):** turning national action plans and surveillance data into working stewardship programs; through local governance, sustainable funding, phased implementation, and accountability
 
-![](images/tracey_mwende_full.png){height=110px} **Tracey Mwende — Theme 2 · Pharmacy Practice:** pharmacists moving from dispensing to active stewardship: prescription audit & feedback, dose optimization, IV-to-oral switch, control of OTC antibiotic sales, and patient counseling
+![](images/tracey_mwende_full.png){height=110px} **Tracey Mwende (Theme 2 · Pharmacy Practice):** pharmacists moving from dispensing to active stewardship; prescription audit & feedback, dose optimization, IV-to-oral switch, control of OTC antibiotic sales, and patient counseling
 
 ## The Global AMR Threat
 
@@ -74,12 +74,6 @@ author: "Symposium Presentation"
 - Short-term outcome data dominates; little long-term resistance/mortality data
 - Paediatric AMS data gaps
 - Incomplete surveillance reporting limits global comparison
-
-## Conclusion
-
-- **AMS experts** → structural governance and sustainable financing
-- **Pharmacists** → lead audit-and-feedback, de-escalation, IV-to-oral switch
-- Move from **policy awareness → impactful stewardship**
 
 ## Follow the HeRC Ignite Program
 
