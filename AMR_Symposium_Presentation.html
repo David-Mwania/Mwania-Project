@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Antimicrobial Stewardship: Policy, Practice & Professional Roles in AMR Control</title>
+<style>
+  :root{
+    --teal:#0d5c63; --teal-dark:#072f33; --teal-mid:#12767e;
+    --amber:#e8a13c; --amber-light:#f4c67a;
+    --bg:#f6f4ef; --card:#ffffff; --ink:#22333b; --muted:#5c6b73;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:"Segoe UI",Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);overflow:hidden}
+  .slide{display:none;position:absolute;inset:0;padding:5vh 6vw;flex-direction:column;justify-content:center;background:var(--bg)}
+  .slide.active{display:flex;animation:fade .45s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .slide h1{font-size:2.7em;color:var(--teal-dark);line-height:1.15;margin-bottom:.35em}
+  .slide h2{font-size:1.9em;color:var(--teal);border-bottom:4px solid var(--amber);padding-bottom:.25em;margin-bottom:.7em}
+  .slide h3{font-size:1.25em;color:var(--teal-dark);margin:.2em 0 .5em}
+  .slide p,.slide li{font-size:1.2em;line-height:1.55}
+  .slide ul{margin-left:1.3em;margin-top:.2em}
+  .slide li{margin:.5em 0}
+  .slide strong{color:var(--teal-dark)}
+  .subtitle{font-size:1.4em;color:#cfe3e4;margin-top:.6em}
+  .kicker{display:inline-block;background:var(--amber);color:#fff;font-weight:bold;letter-spacing:1.5px;font-size:.8em;padding:.35em 1em;border-radius:20px;margin-bottom:1em;text-transform:uppercase}
+
+  /* layouts */
+  .split{display:flex;gap:2.5vw;align-items:center;height:100%}
+  .split .text{flex:1.2;min-width:0}
+  .split .figure{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
+  .figure img{width:100%;border-radius:14px;box-shadow:0 10px 28px rgba(7,47,51,.25);object-fit:cover;max-height:56vh}
+  .figure figcaption,.credit{font-size:.72em;color:var(--muted);margin-top:4px}
+  .duo{display:flex;gap:1.5vw;height:100%;align-items:center}
+  .duo .text{flex:1}
+  .duo .pics{flex:1;display:flex;gap:14px}
+  .duo .pics img{width:50%;height:44vh;object-fit:cover;border-radius:14px;box-shadow:0 10px 28px rgba(7,47,51,.22)}
+
+  .stat{display:inline-block;background:var(--card);border-left:6px solid var(--amber);padding:.55em 1em;margin:.35em .6em .35em 0;font-size:1.1em;box-shadow:0 3px 10px rgba(7,47,51,.1);border-radius:0 10px 10px 0}
+  .stat b{color:var(--teal)}
+
+  .cards{display:flex;gap:1.2em;margin-top:.4em;flex-wrap:wrap}
+  .card{flex:1;min-width:220px;background:var(--card);border-radius:14px;padding:1.1em 1.2em;box-shadow:0 4px 14px rgba(7,47,51,.1);border-top:5px solid var(--teal)}
+  .card h3{margin-top:0}
+  .card p{font-size:1.02em;color:var(--muted)}
+  .card img{width:100%;height:130px;object-fit:cover;border-radius:9px;margin-bottom:.7em}
+  .speaker-row{display:flex;gap:2vw;margin-top:.8em;align-items:stretch}
+  .speaker-panel{flex:1;background:var(--card);border-radius:16px;box-shadow:0 6px 20px rgba(7,47,51,.12);overflow:hidden;display:flex;flex-direction:column}
+  .sp-photo-wrap{display:flex;justify-content:center;background:linear-gradient(160deg,#eef4f4,#dce9ea)}
+  .sp-photo-wrap img{max-height:46vh;width:auto;max-width:100%;object-fit:contain;display:block}
+  .sp-photo-wrap.e img{background:#fff}
+  .sp-info{padding:.9em 1.3em 1.1em;border-top:5px solid var(--amber)}
+  .sp-theme{display:inline-block;background:var(--teal);color:#fff;font-size:.8em;font-weight:600;letter-spacing:.5px;padding:.3em .9em;border-radius:14px;margin-bottom:.45em}
+  .sp-name{font-size:1.45em;color:var(--teal-dark);margin:.1em 0 .35em}
+  .sp-info p{font-size:1.05em}
+
+  /* title slide */
+  .title-slide{background:linear-gradient(120deg,var(--teal-dark) 0%,var(--teal-mid) 100%);color:#fff}
+  .title-slide h1{color:#fff;font-size:3em}
+  .title-wrap{display:flex;gap:3vw;align-items:center;height:100%}
+  .title-wrap .ttext{flex:1.3}
+  .title-wrap img{flex:1;width:34vw;max-height:70vh;object-fit:cover;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+  .title-slide .subtitle{color:#cfe3e4}
+  .title-slide .tagline{font-size:1.5em;color:var(--amber-light);font-weight:600;margin-top:.4em}
+  .theme-chip{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);border-radius:22px;padding:.35em 1em;margin:.3em .35em;font-size:1em}
+
+  /* conclusion */
+  .end-slide{background:linear-gradient(120deg,var(--teal-dark),var(--teal-mid));color:#fff;text-align:center}
+  .end-slide h1{color:#fff;font-size:3em}
+  .end-slide .cards .card{border-top-color:var(--amber)}
+  .follow-slide{background:linear-gradient(120deg,var(--teal-dark),var(--teal-mid));color:#fff;text-align:left}
+  .follow-split{display:flex;gap:3vw;align-items:center;height:100%}
+  .follow-split .ftext{flex:1.25;min-width:0}
+  .follow-split .fposter{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .fposter img{width:100%;max-height:70vh;object-fit:contain;border-radius:14px;box-shadow:0 18px 46px rgba(0,0,0,.5);background:#fff;padding:10px}
+  .follow-slide .credit{color:#9fc4c7}
+  .qr-row{display:flex;gap:18px;margin-top:1.2em;justify-content:flex-start}
+  .qr-item{background:#fff;border-radius:12px;padding:10px;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+  .qr-item img{width:110px;height:110px;display:block}
+  .qr-item figcaption{font-size:.72em;color:var(--teal-dark);text-align:center;margin-top:6px;font-weight:600}
+  .linkcards{display:flex;flex-direction:column;gap:12px;margin-top:1.2em;max-width:560px}
+  .linkcard.li{flex-direction:row;padding:12px 22px}
+  .lc-icon{font-size:1.4em;margin-right:12px}
+
+  .follow-slide h1{color:#fff}
+  .linkcard{display:inline-flex;flex-direction:column;align-items:center;gap:10px;background:#fff;color:var(--teal-dark);text-decoration:none;padding:18px 34px;border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.4);transition:transform .2s}
+  .linkcard:hover{transform:scale(1.04)}
+  .lc-badge{background:var(--amber);color:#fff;font-weight:bold;letter-spacing:1px;font-size:.85em;padding:.35em 1em;border-radius:20px}
+  .lc-url{font-size:1.15em;font-weight:600;word-break:break-all}
+  .qr{margin-top:1.4em;border-radius:10px;box-shadow:0 10px 28px rgba(0,0,0,.35);background:#fff;padding:6px}
+
+  .footer{position:absolute;bottom:2.2vh;right:4vw;font-size:.8em;color:var(--muted)}
+  .dark .footer{color:#9fc4c7}
+  .pagenum{position:absolute;bottom:2.2vh;left:4vw;font-size:.8em;color:var(--muted)}
+  .nav{position:fixed;bottom:2vh;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:10}
+  .nav button{background:var(--teal);color:#fff;border:none;border-radius:24px;padding:9px 20px;font-size:1em;cursor:pointer;box-shadow:0 4px 12px rgba(7,47,51,.3)}
+  .nav button:hover{background:var(--amber)}
+  .progress{position:fixed;top:0;left:0;height:5px;background:var(--amber);z-index:10;transition:width .25s}
+  .dots{position:fixed;right:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:7px;z-index:10}
+  .dots span{width:9px;height:9px;border-radius:50%;background:#c9c4b8;cursor:pointer}
+  .dots span.on{background:var(--amber)}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="dots" id="dots"></div>
+
+<!-- 1 TITLE -->
+<section class="slide title-slide active dark">
+  <div class="title-wrap">
+    <div class="ttext">
+      <span class="kicker">Symposium Presentation</span>
+      <h1>Antimicrobial Stewardship</h1>
+      <p class="tagline">A Symposium on Antimicrobial Resistance — <em>A Shared Responsibility, Safer Medicine</em></p>
+      <p class="subtitle">Policy, Practice &amp; Professional Roles in AMR Control</p>
+    </div>
+    <img src="images/mrsa.jpg" alt="MRSA bacteria">
+  </div>
+</section>
+
+<!-- 2 ABOUT -->
+<section class="slide">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap">
+    <h2 style="margin-bottom:.3em">About the Symposium</h2>
+    <p style="font-size:1em;color:var(--muted)">From awareness → coordinated action across policy, pharmacy &amp; clinical care</p>
+  </div>
+  <div class="speaker-row">
+    <div class="speaker-panel">
+      <div class="sp-photo-wrap e"><img src="images/eliyah_wekesa_full.png" alt="Eliyah Wekesa"></div>
+      <div class="sp-info">
+        <span class="sp-theme">Theme 1 · Policy &amp; Governance</span>
+        <h3 class="sp-name">Eliyah Wekesa</h3>
+        <p>How to turn national action plans and surveillance data into <strong>working stewardship programs</strong>; through local governance, sustainable funding, phased implementation, and accountability.</p>
+      </div>
+    </div>
+    <div class="speaker-panel">
+      <div class="sp-photo-wrap t"><img src="images/tracey_mwende_full.png" alt="Tracey Mwende"></div>
+      <div class="sp-info">
+        <span class="sp-theme">Theme 2 · Pharmacy Practice</span>
+        <h3 class="sp-name">Tracey Mwende</h3>
+        <p>How pharmacists move <strong>from dispensing to active stewardship</strong>; prescription audit &amp; feedback, dose optimization, IV-to-oral switch, control of OTC antibiotic sales, and patient counseling.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 THREAT -->
+<section class="slide">
+  <div class="split">
+    <div class="text">
+      <h2>The Global AMR Threat</h2>
+      <ul>
+        <li>AMR contributed to an estimated <strong>4.95 million deaths in 2019</strong> — 1.27 million directly attributable to bacterial resistance</li>
+        <li>Nearly all countries have <strong>National Action Plans (NAPs)</strong></li>
+        <li>Yet a significant <strong>implementation gap</strong> persists between policy ambition and operational stewardship</li>
+        <li>Closing the gap requires governance, diagnostics, and behavioural change</li>
+      </ul>
+    </div>
+    <figure class="figure">
+      <img src="images/mrsa.jpg" alt="Colourised scanning electron micrograph of MRSA and a human neutrophil">
+      <figcaption class="credit">MRSA (gold) with a human neutrophil — NIAID, NIH (public domain), Wikimedia Commons</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 3 S2S GAP -->
+<section class="slide">
+  <div class="split">
+    <div class="text">
+      <h2>The Surveillance-to-Stewardship Gap</h2>
+      <div>
+        <span class="stat"><b>27%</b> of surveyed LMICs (15/55) report resistance &amp; use data to WHO GLASS</span><br>
+        <span class="stat"><b>1 year</b> after Tanzania's NAP launch — low implementation, no prescription audits</span>
+      </div>
+      <ul>
+        <li>AMR awareness is near-universal, but operational stewardship machinery is often absent</li>
+        <li>Surveillance data is generated but <strong>not translated into action</strong></li>
+      </ul>
+    </div>
+    <figure class="figure">
+      <img src="images/pills.jpg" alt="Course of antibiotic pills">
+      <figcaption class="credit">A course of antibiotic pills — James Gathany, CDC (public domain), Wikimedia Commons</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 4 GOVERNANCE -->
+<section class="slide">
+  <h2>Policy Gaps: Governance &amp; Financing</h2>
+  <div>
+    <span class="stat"><b>1 in 3</b> WHO Africa region countries lack functional AMR coordinating centres</span>
+    <span class="stat"><b>40% → 20%</b> implementation drop when external funding is absent</span>
+  </div>
+  <ul>
+    <li>National policies often lack local implementation realities → poorly suited guidelines</li>
+    <li>Inactive committees, absent documentation, weak enforcement</li>
+    <li>Private hospitals often lack formal AMS integration and staffing</li>
+  </ul>
+</section>
+
+<!-- 5 ONE HEALTH -->
+<section class="slide">
+  <div class="split">
+    <div class="text">
+      <h2>Policy Gaps: One Health</h2>
+      <ul>
+        <li>Veterinary and environmental AMS significantly underdeveloped vs. human medicine</li>
+        <li>Few countries report active veterinary stewardship initiatives</li>
+        <li>Absence of multisectoral governance</li>
+        <li>Underrepresentation of locally led initiatives in the One Health framework</li>
+      </ul>
+    </div>
+    <figure class="figure">
+      <img src="images/ecoli.jpg" alt="E. coli at 10000x magnification">
+      <figcaption class="credit"><i>Escherichia coli</i> at 10,000× magnification — CDC (public domain), Wikimedia Commons</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 6 POLICY POINTERS -->
+<section class="slide">
+  <h2>Pointers for Policy Discussion</h2>
+  <ul>
+    <li><strong>Structural drivers</strong> — governance, diagnostic capacity, workforce, financing, behaviour change</li>
+    <li><strong>Phased implementation</strong> — adapt to local contexts, not "one-size-fits-all" HIC models</li>
+    <li><strong>Mandatory regulation</strong> — accreditation-linked mandates and regulatory alignment</li>
+    <li><strong>Surveillance integration</strong> — link consumption measurement with infection research</li>
+    <li><strong>Multisectoral collaboration</strong> — across all levels of health facilities</li>
+  </ul>
+</section>
+
+<!-- 7 HOSPITAL PHARMACIST -->
+<section class="slide">
+  <div class="split">
+    <div class="text">
+      <h2>The Pharmacist: Hospital Stewardship</h2>
+      <div><span class="stat"><b>Up to 50%</b> reduction in unnecessary antibiotic use (pharmacist-led audit &amp; feedback)</span></div>
+      <ul>
+        <li><strong>Prescription audit &amp; feedback</strong> — proven impact in referral settings (e.g. Ethiopia)</li>
+        <li><strong>Dose optimization &amp; de-escalation</strong> — especially in critical care</li>
+        <li><strong>IV-to-Oral switch</strong> — shorter stays, fewer healthcare-associated infections (Ghana, Tanzania, Uganda, Zambia)</li>
+        <li><strong>Collaborative practice</strong> — real-time partnerships with prescribers</li>
+      </ul>
+    </div>
+    <figure class="figure">
+      <img src="images/pharmacist.jpg" alt="Pharmacist verifying a prescription">
+      <figcaption class="credit">Pharmacist verifying a prescription — U.S. Navy photo (public domain), Wikimedia Commons</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 8 COMMUNITY PHARMACIST -->
+<section class="slide">
+  <div class="duo">
+    <div class="text">
+      <h2>The Pharmacist: Community Stewardship</h2>
+      <ul>
+        <li><strong>Regulation of dispensing</strong> — combat over-the-counter antibiotic access</li>
+        <li><strong>Patient education</strong> — counselling on self-medication risks and adherence</li>
+        <li><strong>Screening &amp; referral</strong> — rapid diagnostic / point-of-care tools for viral infections</li>
+        <li><strong>Monitoring &amp; reporting</strong> — community surveillance of antibiotic consumption</li>
+      </ul>
+    </div>
+    <div class="pics">
+      <img src="images/pills.jpg" alt="Antibiotic pills">
+      <img src="images/handwashing.jpg" alt="Hand washing">
+    </div>
+  </div>
+</section>
+
+<!-- 9 BARRIERS -->
+<section class="slide">
+  <div class="split">
+    <div class="text">
+      <h2>Implementation Barriers</h2>
+      <ul>
+        <li><strong>Resource availability</strong> — only ~1% of African laboratories perform bacteriology testing</li>
+        <li><strong>Insurance &amp; incentives</strong> — some systems inadvertently reward broad-spectrum empiric use over diagnostic stewardship</li>
+        <li><strong>Sustainability</strong> — short-term success, long-term decline (staff turnover, shifting momentum)</li>
+      </ul>
+    </div>
+    <figure class="figure">
+      <img src="images/agar.jpg" alt="Agar diffusion susceptibility testing">
+      <figcaption class="credit">Agar diffusion (disk diffusion) susceptibility testing — Wikimedia Commons</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 10 LIMITATIONS -->
+<section class="slide">
+  <h2>Limitations of Current Evidence</h2>
+  <ul>
+    <li>Geographic unevenness (sub-Saharan Africa, parts of Southeast Asia)</li>
+    <li>Short-term outcome data dominates; little long-term resistance/mortality data</li>
+    <li>Paediatric AMS data gaps</li>
+    <li>Incomplete surveillance reporting limits global comparison</li>
+  </ul>
+</section>
+
+<!-- 11 FOLLOW -->
+<section class="slide follow-slide dark">
+  <div class="follow-split">
+    <div class="ftext">
+      <span class="kicker">Follow the Programme</span>
+      <h1 style="color:#fff">HeRC Ignite Program</h1>
+      <p class="subtitle" style="max-width:60ch">Advancing antimicrobial resistance awareness in Kenya through research, collaboration and responsible antibiotic use.</p>
+      <div class="linkcards">
+        <a class="linkcard" href="https://epicpulse.co.ke/herc-ignite-program-antimicrobial-resistance-kenya/" target="_blank" rel="noopener">
+          <span class="lc-badge">🌐 READ THE ARTICLE</span>
+          <span class="lc-url">epicpulse.co.ke/herc-ignite-program-antimicrobial-resistance-kenya</span>
+        </a>
+        <a class="linkcard li" href="https://www.linkedin.com/company/health-research-cloud-herc/" target="_blank" rel="noopener">
+          <span class="lc-icon">in</span>
+          <span class="lc-url" style="font-weight:700">Follow HeRC on LinkedIn — Health Research Cloud</span>
+        </a>
+      </div>
+      <p class="credit" style="margin-top:1em">Scan to open the pages and see what the programme is about</p>
+      <div class="qr-row">
+        <figure class="qr-item">
+          <img src="images/qr_link.png" alt="QR code to the article">
+          <figcaption>Article</figcaption>
+        </figure>
+        <figure class="qr-item">
+          <img src="images/qr_linkedin.png" alt="QR code to HeRC on LinkedIn">
+          <figcaption>LinkedIn</figcaption>
+        </figure>
+      </div>
+    </div>
+    <figure class="fposter">
+      <img src="images/linkedin_page.png" alt="HeRC LinkedIn page">
+      <figcaption class="credit" style="text-align:center">Health Research Cloud (HeRC) on LinkedIn — follow the platform</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 12 THANK YOU -->
+<section class="slide end-slide dark">
+  <h1>Thank You</h1>
+  <p class="subtitle">Questions &amp; Discussion</p>
+</section>
+
+<!-- hidden ambience music player -->
+<audio id="bgmusic" loop preload="none">
+  <source src="images/welcome_music.mp3" type="audio/mpeg">
+  <source src="images/ambience.wav" type="audio/wav">
+</audio>
+<button id="musicbtn" title="Play welcome music" aria-label="Play welcome music">♪</button>
+<style>
+  #musicbtn{position:fixed;bottom:2vh;left:2vw;z-index:20;width:38px;height:38px;border-radius:50%;
+    border:none;background:rgba(13,92,99,.25);color:#fff;font-size:1.05em;cursor:pointer;
+    opacity:.35;transition:opacity .3s,background .3s,transform .3s;backdrop-filter:blur(4px)}
+  #musicbtn:hover{opacity:.9;background:var(--teal);transform:scale(1.1)}
+  #musicbtn.playing{opacity:.9;background:var(--amber);animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(232,161,60,.5)}50%{box-shadow:0 0 0 10px rgba(232,161,60,0)}}
+</style>
+<script>
+  (function(){
+    const btn=document.getElementById('musicbtn'),aud=document.getElementById('bgmusic');
+    let fading;
+    function setVol(target,step=0.04){clearInterval(fading);fading=setInterval(()=>{
+      let v=aud.volume+ (target>aud.volume?step:-step);
+      aud.volume=Math.max(0,Math.min(target,v));
+      if(aud.volume===target||aud.volume<=0||aud.volume>=1)clearInterval(fading);
+    },80)}
+    btn.addEventListener('click',()=>{
+      if(aud.paused){aud.volume=0;aud.play();setVol(0.5);btn.classList.add('playing');btn.textContent='♪';btn.title='Pause welcome music'}
+      else{setVol(0);setTimeout(()=>aud.pause(),900);btn.classList.remove('playing');btn.title='Play welcome music'}
+    });
+  })();
+</script>
+
+<div class="footer">AMR Symposium · Antimicrobial Stewardship</div>
+<div class="pagenum" id="pagenum">1 / 12</div>
+<div class="nav">
+  <button onclick="go(-1)">◀ Prev</button>
+  <button onclick="go(1)">Next ▶</button>
+</div>
+
+<script>
+  const slides=document.querySelectorAll('.slide');
+  let i=0;
+  const dots=document.getElementById('dots');
+  slides.forEach((s,n)=>{const d=document.createElement('span');d.onclick=()=>show(n);dots.appendChild(d)});
+  function show(n){
+    slides[i].classList.remove('active');
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides[i].classList.add('active');
+    document.getElementById('progress').style.width=((i+1)/slides.length*100)+'%';
+    document.getElementById('pagenum').textContent=(i+1)+' / '+slides.length;
+    [...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i));
+  }
+  function go(d){show(i+d)}
+  document.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown')go(1);
+    if(e.key==='ArrowLeft'||e.key==='PageUp')go(-1);
+    if(e.key==='Home')show(0);
+    if(e.key==='End')show(slides.length-1);
+  });
+  document.addEventListener('click',e=>{if(!e.target.closest('.nav')&&!e.target.closest('.dots'))go(e.clientX>innerWidth/2?1:-1)});
+  show(0);
+</script>
+</body>
+</html>
