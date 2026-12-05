@@ -1,8 +1,18 @@
 ---
 title: "Antimicrobial Stewardship: Policy, Practice & Professional Roles in AMR Control"
-subtitle: "Evidence Synthesis 2020–2026"
+subtitle: "A Symposium on Antimicrobial Resistance — A Shared Responsibility, Safer Medicine · Evidence Synthesis 2020–2026"
 author: "Symposium Presentation"
 ---
+
+## About the Symposium
+
+- Focus: **moving from awareness of AMR to coordinated action** across policy, pharmacy, and clinical care
+
+**Theme 1 · Policy & Governance** — turning national action plans and surveillance data into working stewardship programs through local governance, sustainable funding, phased implementation, and accountability
+
+**Theme 2 · Pharmacy Practice** — pharmacists moving from dispensing to active stewardship: prescription audit & feedback, dose optimization, IV-to-oral switch, control of OTC antibiotic sales, and patient counseling
+
+**Theme 3 · Clinical Care** — strengthening responsible prescribing and clinical decision-making at the point of care
 
 ## The Global AMR Threat
 
@@ -79,4 +89,4 @@ Advancing antimicrobial resistance awareness in Kenya through research, collabor
 
 **Read & follow the page:** <https://epicpulse.co.ke/herc-ignite-program-antimicrobial-resistance-kenya/>
 
-Open the link to see what the programme is about.
+Open the link to see what the programme is about. Official symposium poster featured alongside.

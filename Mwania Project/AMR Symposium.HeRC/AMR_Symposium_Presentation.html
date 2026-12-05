@@ -53,12 +53,19 @@
   .title-wrap .ttext{flex:1.3}
   .title-wrap img{flex:1;width:34vw;max-height:70vh;object-fit:cover;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
   .title-slide .subtitle{color:#cfe3e4}
+  .title-slide .tagline{font-size:1.5em;color:var(--amber-light);font-weight:600;margin-top:.4em}
+  .theme-chip{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);border-radius:22px;padding:.35em 1em;margin:.3em .35em;font-size:1em}
 
   /* conclusion */
   .end-slide{background:linear-gradient(120deg,var(--teal-dark),var(--teal-mid));color:#fff;text-align:center}
   .end-slide h1{color:#fff;font-size:3em}
   .end-slide .cards .card{border-top-color:var(--amber)}
-  .follow-slide{background:linear-gradient(120deg,var(--teal-dark),var(--teal-mid));color:#fff;text-align:center}
+  .follow-slide{background:linear-gradient(120deg,var(--teal-dark),var(--teal-mid));color:#fff;text-align:left}
+  .follow-split{display:flex;gap:3vw;align-items:center;height:100%}
+  .follow-split .ftext{flex:1.25;min-width:0}
+  .follow-split .fposter{flex:.75;min-width:0;display:flex;justify-content:center}
+  .fposter img{max-height:74vh;border-radius:14px;box-shadow:0 18px 46px rgba(0,0,0,.5)}
+  .follow-slide .credit{color:#9fc4c7}
   .follow-slide h1{color:#fff}
   .linkcard{display:inline-flex;flex-direction:column;align-items:center;gap:10px;background:#fff;color:var(--teal-dark);text-decoration:none;padding:18px 34px;border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.4);transition:transform .2s}
   .linkcard:hover{transform:scale(1.04)}
@@ -88,13 +95,35 @@
     <div class="ttext">
       <span class="kicker">Symposium Presentation</span>
       <h1>Antimicrobial Stewardship</h1>
+      <p class="tagline">A Symposium on Antimicrobial Resistance — <em>A Shared Responsibility, Safer Medicine</em></p>
       <p class="subtitle">Policy, Practice &amp; Professional Roles in AMR Control — Evidence Synthesis 2020–2026</p>
     </div>
     <img src="images/mrsa.jpg" alt="MRSA bacteria">
   </div>
 </section>
 
-<!-- 2 THREAT -->
+<!-- 2 ABOUT -->
+<section class="slide">
+  <h2>About the Symposium</h2>
+  <p style="max-width:95ch">The Symposium focuses on <strong>moving from awareness of antimicrobial resistance (AMR) to coordinated action</strong> across policy, pharmacy, and clinical care.</p>
+  <p style="margin-top:.5em;font-size:1.05em;color:var(--muted)">Built on three main themes — here's what to expect from each:</p>
+  <div class="cards">
+    <div class="card">
+      <h3>Theme 1 · Policy &amp; Governance</h3>
+      <p>How to turn national action plans and surveillance data into <strong>working stewardship programs</strong> — through local governance, sustainable funding, phased implementation, and accountability.</p>
+    </div>
+    <div class="card">
+      <h3>Theme 2 · Pharmacy Practice</h3>
+      <p>How pharmacists move <strong>from dispensing to active stewardship</strong> — prescription audit &amp; feedback, dose optimization, IV-to-oral switch, control of OTC antibiotic sales, and patient counseling.</p>
+    </div>
+    <div class="card">
+      <h3>Theme 3 · Clinical Care</h3>
+      <p>Strengthening <strong>responsible prescribing and clinical decision-making</strong> at the point of care.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3 THREAT -->
 <section class="slide">
   <div class="split">
     <div class="text">
@@ -268,15 +297,23 @@
 
 <!-- 12 FOLLOW -->
 <section class="slide follow-slide dark">
-  <span class="kicker">Follow the Programme</span>
-  <h1>HeRC Ignite Program</h1>
-  <p class="subtitle" style="max-width:70ch;margin:0 auto 1.2em">Advancing antimicrobial resistance awareness in Kenya through research, collaboration and responsible antibiotic use.</p>
-  <a class="linkcard" href="https://epicpulse.co.ke/herc-ignite-program-antimicrobial-resistance-kenya/" target="_blank" rel="noopener">
-    <span class="lc-badge">🌐 READ &amp; FOLLOW</span>
-    <span class="lc-url">epicpulse.co.ke/herc-ignite-program-antimicrobial-resistance-kenya</span>
-  </a>
-  <p class="credit" style="color:#9fc4c7;margin-top:1em">Scan or tap the link to open the page and see what the programme is about</p>
-  <img class="qr" src="images/qr_link.png" alt="QR code linking to the HeRC Ignite Program page" width="150" height="150">
+  <div class="follow-split">
+    <div class="ftext">
+      <span class="kicker">Follow the Programme</span>
+      <h1 style="color:#fff">HeRC Ignite Program</h1>
+      <p class="subtitle" style="max-width:60ch">Advancing antimicrobial resistance awareness in Kenya through research, collaboration and responsible antibiotic use.</p>
+      <a class="linkcard" href="https://epicpulse.co.ke/herc-ignite-program-antimicrobial-resistance-kenya/" target="_blank" rel="noopener">
+        <span class="lc-badge">🌐 READ &amp; FOLLOW</span>
+        <span class="lc-url">epicpulse.co.ke/herc-ignite-program-antimicrobial-resistance-kenya</span>
+      </a>
+      <p class="credit" style="margin-top:1em">Scan or tap the link to open the page and see what the programme is about</p>
+      <img class="qr" src="images/qr_link.png" alt="QR code linking to the HeRC Ignite Program page" width="140" height="140">
+    </div>
+    <figure class="fposter">
+      <img src="images/poster.png" alt="AMR Symposium poster">
+      <figcaption class="credit" style="text-align:center">Official symposium poster — epicpulse.co.ke</figcaption>
+    </figure>
+  </div>
 </section>
 
 <!-- 13 THANK YOU -->
