@@ -21,6 +21,24 @@
   #stage-wrap{width:100%;overflow:hidden;padding-bottom:40px;}
   #stage{width:1800px;margin:0 auto;transform-origin:top center;position:relative;}
 
+  /* mobile hint */
+  .mobile-hint{display:none;background:#fff7ed;border:1px dashed var(--amber);color:#92400e;
+    padding:10px 16px;border-radius:12px;font-size:12px;font-weight:600;text-align:center;
+    margin:10px auto 0;max-width:94%;}
+
+  @media (max-width:768px){
+    #stage-wrap{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;}
+    #stage{transform-origin:top left;margin:0;}
+    .topnav,.hero,.site-footer{width:max(1800px,100%);border-radius:0;}
+    .mobile-hint{display:block;width:1800px;max-width:none;}
+    .topnav .brand .bw b{font-size:14px;}
+    .topnav .brand img{height:40px;width:40px;}
+    .topnav nav{gap:4px;}
+    .topnav nav a{font-size:10px;padding:6px 10px;}
+    .share-btn{padding:6px 10px;font-size:10px;}
+    .share-menu{right:6px;}
+  }
+
   /* ===== header ===== */
   header{text-align:center;padding:36px 0 8px;}
   header h1{font-size:33px;letter-spacing:3px;color:var(--navy);font-weight:800;}
@@ -254,6 +272,7 @@
 </head>
 <body>
 
+<div class="mobile-hint">📱 Rotate your phone to landscape for the best view of this organogram.</div>
 <div id="stage-wrap">
 <div id="stage">
 
@@ -448,7 +467,16 @@ const umbBody = document.getElementById('umbBody');
 
 function fit(){
   const wrap = document.getElementById('stage-wrap');
-  const s = Math.min(1, wrap.clientWidth / 1800);
+  let s = wrap.clientWidth / 1800;
+  // on narrow phones keep a minimum scale so text stays readable; allow horizontal scroll
+  if (wrap.clientWidth < 768){
+    s = Math.max(s, 0.48);
+    stage.style.transformOrigin = 'top left';
+    wrap.style.width = '100vw';
+  } else {
+    s = Math.min(s, 1);
+    stage.style.transformOrigin = 'top center';
+  }
   stage.style.transform = 'scale(' + s + ')';
   wrap.style.height = (stage.scrollHeight * s) + 'px';
   drawLinks();
